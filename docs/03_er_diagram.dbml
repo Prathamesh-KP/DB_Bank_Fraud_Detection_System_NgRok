@@ -1,0 +1,84 @@
+// FinWatch ER diagram for https://dbdiagram.io
+
+Table customers {
+  customer_id int [pk, increment]
+  customer_name varchar(100) [not null]
+  email varchar(120) [not null, unique]
+  phone varchar(20) [not null, unique]
+  city varchar(60) [not null]
+  created_at datetime [not null]
+}
+
+Table accounts {
+  account_id int [pk, increment]
+  customer_id int [not null]
+  account_number varchar(30) [not null, unique]
+  account_type varchar(20) [not null]
+  balance decimal(14,2) [not null]
+  status varchar(20) [not null]
+  created_at datetime [not null]
+}
+
+Table devices {
+  device_id int [pk, increment]
+  customer_id int [not null]
+  device_name varchar(100) [not null]
+  device_type varchar(20) [not null]
+  registration_date datetime [not null]
+  status varchar(20) [not null]
+}
+
+Table beneficiaries {
+  beneficiary_id int [pk, increment]
+  customer_id int [not null]
+  beneficiary_account varchar(30) [not null]
+  added_date datetime [not null]
+  status varchar(20) [not null]
+}
+
+Table transactions {
+  transaction_id int [pk, increment]
+  sender_account_id int [not null]
+  receiver_account_id int [not null]
+  amount decimal(14,2) [not null]
+  transaction_type varchar(20) [not null]
+  transaction_time datetime [not null]
+  location varchar(60) [not null]
+  device_id int [not null]
+  status varchar(20) [not null]
+}
+
+Table detection_rules {
+  rule_id int [pk, increment]
+  rule_name varchar(100) [not null, unique]
+  description text [not null]
+  risk_points int [not null]
+  threshold_value decimal(14,2) [not null]
+  status varchar(20) [not null]
+}
+
+Table fraud_alerts {
+  alert_id int [pk, increment]
+  transaction_id int [not null]
+  risk_score int [not null]
+  detection_reason text [not null]
+  severity varchar(20) [not null]
+  alert_status varchar(20) [not null]
+  created_at datetime [not null]
+}
+
+Table alert_rule_hits {
+  hit_id int [pk, increment]
+  alert_id int [not null]
+  rule_id int [not null]
+}
+
+Ref: customers.customer_id < accounts.customer_id
+Ref: customers.customer_id < devices.customer_id
+Ref: customers.customer_id < beneficiaries.customer_id
+Ref: accounts.account_id < transactions.sender_account_id
+Ref: accounts.account_id < transactions.receiver_account_id
+Ref: devices.device_id < transactions.device_id
+Ref: transactions.transaction_id < fraud_alerts.transaction_id
+Ref: fraud_alerts.alert_id < alert_rule_hits.alert_id
+Ref: detection_rules.rule_id < alert_rule_hits.rule_id

@@ -1,0 +1,5 @@
+<resources>
+    <color name="bank_red">#A71930</color>
+    <color name="bank_dark">#701022</color>
+    <color name="bank_background">#FFF8F8</color>
+</resources>

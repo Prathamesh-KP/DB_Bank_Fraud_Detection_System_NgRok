@@ -1,0 +1,16 @@
+# Local Python configuration and caches
+.env
+__pycache__/
+*.py[cod]
+
+# Android Studio local machine files and build outputs
+android_upi/.gradle/
+android_upi/.idea/
+android_upi/build/
+android_upi/app/build/
+android_upi/local.properties
+*.apk
+
+# Operating-system files
+Thumbs.db
+.DS_Store

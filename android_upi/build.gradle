@@ -1,0 +1,4 @@
+plugins {
+    // AGP 9.4 supports the Gradle 9.6 version bundled with current Android Studio.
+    id 'com.android.application' version '9.5.3' apply false
+}

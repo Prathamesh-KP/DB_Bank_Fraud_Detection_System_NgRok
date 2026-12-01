@@ -1,0 +1,5 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DB Bank Analyst Login</title><link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+<style>.analyst-login{max-width:460px;margin:9vh auto;padding:38px;background:#fff;border:1px solid #ead9dc;border-radius:14px;box-shadow:0 15px 40px #4a071022}.analyst-login img{display:block;width:230px;height:70px;object-fit:contain;margin:0 auto 22px}.analyst-login h1{margin:0;color:#7d1322}.analyst-login .role{color:#8c2938;font-weight:700}</style></head>
+<body><section class="analyst-login"><img src="{{ url_for('static',filename='images/db-bank-logo.png') }}" alt="DB Bank logo"><p class="role">BANK ANALYST CONSOLE</p><h1>Fraud operations login</h1><p>Demo access: enter any analyst ID and password.</p><form method="post"><label>Analyst ID<input name="username" required placeholder="e.g. analyst01"></label><label>Password<input type="password" name="password" required placeholder="Any password"></label><button type="submit">Open analyst dashboard</button></form></section></body></html>

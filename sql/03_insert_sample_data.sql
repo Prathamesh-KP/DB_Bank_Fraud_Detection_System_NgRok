@@ -1,0 +1,141 @@
+-- Select the FinWatch database before inserting sample data.
+USE finwatch_db;
+
+-- Insert ten simulated Indian bank customers.
+INSERT INTO customers (customer_name, email, phone, city) VALUES
+('Rahul Sharma', 'rahul.sharma@example.com', '9876500001', 'Mumbai'),
+('Priya Deshmukh', 'priya.deshmukh@example.com', '9876500002', 'Pune'),
+('Amit Patel', 'amit.patel@example.com', '9876500003', 'Ahmedabad'),
+('Sneha Reddy', 'sneha.reddy@example.com', '9876500004', 'Hyderabad'),
+('Vikram Singh', 'vikram.singh@example.com', '9876500005', 'Delhi'),
+('Ananya Iyer', 'ananya.iyer@example.com', '9876500006', 'Chennai'),
+('Rohan Kulkarni', 'rohan.kulkarni@example.com', '9876500007', 'Bengaluru'),
+('Kavya Nair', 'kavya.nair@example.com', '9876500008', 'Kochi'),
+('Arjun Mehta', 'arjun.mehta@example.com', '9876500009', 'Jaipur'),
+('Neha Verma', 'neha.verma@example.com', '9876500010', 'Lucknow');
+
+-- Insert fifteen accounts with opening balances in INR.
+INSERT INTO accounts (customer_id, account_number, account_type, balance, status) VALUES
+(1, 'FW100001', 'Savings', 250000.00, 'Active'),
+(1, 'FW100002', 'Current', 180000.00, 'Active'),
+(2, 'FW100003', 'Savings', 120000.00, 'Active'),
+(3, 'FW100004', 'Savings', 95000.00, 'Active'),
+(4, 'FW100005', 'Savings', 300000.00, 'Active'),
+(4, 'FW100006', 'Current', 150000.00, 'Active'),
+(5, 'FW100007', 'Savings', 85000.00, 'Active'),
+(6, 'FW100008', 'Savings', 175000.00, 'Active'),
+(7, 'FW100009', 'Savings', 90000.00, 'Active'),
+(7, 'FW100010', 'Current', 210000.00, 'Active'),
+(8, 'FW100011', 'Savings', 130000.00, 'Active'),
+(9, 'FW100012', 'Savings', 110000.00, 'Frozen'),
+(9, 'FW100013', 'Current', 275000.00, 'Active'),
+(10, 'FW100014', 'Savings', 78000.00, 'Active'),
+(10, 'FW100015', 'Current', 160000.00, 'Active');
+
+-- Insert fifteen customer devices, including recently registered devices for testing.
+INSERT INTO devices (customer_id, device_name, device_type, registration_date, status) VALUES
+(1, 'Rahul iPhone 14', 'Mobile', '2026-05-10 09:00:00', 'Active'),
+(1, 'Rahul Office Laptop', 'Laptop', '2026-01-15 10:00:00', 'Active'),
+(2, 'Priya Samsung S23', 'Mobile', '2026-02-20 11:00:00', 'Active'),
+(3, 'Amit OnePlus 12', 'Mobile', '2026-03-12 08:30:00', 'Active'),
+(4, 'Sneha iPad', 'Tablet', '2026-04-07 13:00:00', 'Active'),
+(4, 'Sneha Pixel 8', 'Mobile', '2026-06-01 09:20:00', 'Active'),
+(5, 'Vikram Laptop', 'Laptop', '2026-01-30 12:00:00', 'Active'),
+(6, 'Ananya iPhone 15', 'Mobile', '2026-07-18 10:15:00', 'Active'),
+(7, 'Rohan Android', 'Mobile', '2026-03-22 14:00:00', 'Active'),
+(8, 'Kavya Laptop', 'Laptop', '2026-02-05 09:00:00', 'Active'),
+(9, 'Arjun Tablet', 'Tablet', '2026-08-11 16:00:00', 'Active'),
+(10, 'Neha Mobile', 'Mobile', '2026-05-25 10:00:00', 'Active'),
+(1, 'Rahul New Android', 'Mobile', '2026-11-28 01:30:00', 'Active'),
+(2, 'Priya New Phone', 'Mobile', '2026-11-28 01:45:00', 'Active'),
+(5, 'Vikram POS Terminal', 'POS', '2026-09-01 09:00:00', 'Active');
+
+-- Insert fifteen saved beneficiaries, including a recently added beneficiary for testing.
+INSERT INTO beneficiaries (customer_id, beneficiary_account, added_date, status) VALUES
+(1, 'FW100003', '2026-05-11 10:00:00', 'Active'),
+(1, 'FW100007', '2026-06-10 12:00:00', 'Active'),
+(2, 'FW100001', '2026-03-01 09:00:00', 'Active'),
+(2, 'FW100008', '2026-11-28 01:00:00', 'Active'),
+(3, 'FW100005', '2026-04-01 11:00:00', 'Active'),
+(4, 'FW100006', '2026-05-01 08:00:00', 'Active'),
+(4, 'FW100009', '2026-05-20 09:00:00', 'Active'),
+(5, 'FW100010', '2026-02-15 10:00:00', 'Active'),
+(6, 'FW100011', '2026-08-01 14:00:00', 'Active'),
+(7, 'FW100012', '2026-04-12 11:00:00', 'Active'),
+(8, 'FW100013', '2026-03-17 10:00:00', 'Active'),
+(9, 'FW100014', '2026-09-02 15:00:00', 'Active'),
+(10, 'FW100015', '2026-06-29 09:00:00', 'Active'),
+(3, 'FW100002', '2026-10-01 10:00:00', 'Removed'),
+(6, 'FW100004', '2026-10-12 12:00:00', 'Active');
+
+-- Insert sixty simulated transactions: normal activity plus clear suspicious patterns.
+INSERT INTO `transactions`
+(sender_account_id, receiver_account_id, amount, transaction_type, transaction_time, location, device_id, status) VALUES
+(1, 3, 1250.00, 'UPI', '2026-11-20 09:15:00', 'Mumbai', 1, 'Success'),
+(3, 1, 8500.00, 'NetBanking', '2026-11-20 11:30:00', 'Pune', 3, 'Success'),
+(4, 5, 2400.00, 'UPI', '2026-11-20 13:10:00', 'Ahmedabad', 4, 'Success'),
+(5, 6, 5000.00, 'Transfer', '2026-11-20 15:45:00', 'Hyderabad', 5, 'Success'),
+(7, 8, 1800.00, 'Card', '2026-11-20 18:20:00', 'Delhi', 7, 'Success'),
+(8, 9, 3200.00, 'UPI', '2026-11-21 10:05:00', 'Chennai', 8, 'Success'),
+(9, 11, 4100.00, 'NetBanking', '2026-11-21 12:40:00', 'Bengaluru', 9, 'Success'),
+(11, 13, 2750.00, 'UPI', '2026-11-21 16:30:00', 'Kochi', 10, 'Success'),
+(13, 14, 6200.00, 'Transfer', '2026-11-21 17:15:00', 'Jaipur', 11, 'Success'),
+(14, 15, 1900.00, 'Card', '2026-11-21 19:00:00', 'Lucknow', 12, 'Success'),
+(2, 4, 3500.00, 'NetBanking', '2026-11-22 09:00:00', 'Mumbai', 2, 'Success'),
+(6, 7, 2200.00, 'UPI', '2026-11-22 10:20:00', 'Hyderabad', 6, 'Success'),
+(10, 1, 7800.00, 'Transfer', '2026-11-22 14:10:00', 'Bengaluru', 9, 'Success'),
+(12, 15, 1500.00, 'Card', '2026-11-22 16:50:00', 'Jaipur', 11, 'Failed'),
+(15, 2, 6800.00, 'NetBanking', '2026-11-22 18:05:00', 'Lucknow', 12, 'Success'),
+(1, 7, 950.00, 'UPI', '2026-11-23 08:45:00', 'Mumbai', 1, 'Success'),
+(3, 8, 4800.00, 'Transfer', '2026-11-23 11:25:00', 'Pune', 3, 'Success'),
+(4, 9, 1300.00, 'UPI', '2026-11-23 13:55:00', 'Ahmedabad', 4, 'Success'),
+(5, 10, 7200.00, 'NetBanking', '2026-11-23 15:30:00', 'Hyderabad', 6, 'Success'),
+(7, 11, 2600.00, 'Card', '2026-11-23 17:40:00', 'Delhi', 7, 'Success'),
+(8, 12, 3900.00, 'UPI', '2026-11-24 09:20:00', 'Chennai', 8, 'Success'),
+(9, 13, 5600.00, 'Transfer', '2026-11-24 12:10:00', 'Bengaluru', 9, 'Success'),
+(11, 14, 2100.00, 'UPI', '2026-11-24 14:35:00', 'Kochi', 10, 'Success'),
+(13, 15, 8300.00, 'NetBanking', '2026-11-24 16:15:00', 'Jaipur', 11, 'Success'),
+(14, 1, 1600.00, 'UPI', '2026-11-24 18:50:00', 'Lucknow', 12, 'Success'),
+(2, 5, 4500.00, 'Card', '2026-11-25 10:00:00', 'Mumbai', 2, 'Success'),
+(6, 8, 3100.00, 'UPI', '2026-11-25 11:45:00', 'Hyderabad', 5, 'Success'),
+(10, 3, 6700.00, 'Transfer', '2026-11-25 13:20:00', 'Bengaluru', 9, 'Success'),
+(12, 4, 2800.00, 'Card', '2026-11-25 15:10:00', 'Jaipur', 11, 'Failed'),
+(15, 6, 5400.00, 'NetBanking', '2026-11-25 17:00:00', 'Lucknow', 12, 'Success'),
+(1, 8, 1100.00, 'UPI', '2026-11-26 09:30:00', 'Mumbai', 1, 'Success'),
+(3, 9, 3600.00, 'Transfer', '2026-11-26 11:10:00', 'Pune', 3, 'Success'),
+(4, 10, 1800.00, 'UPI', '2026-11-26 13:40:00', 'Ahmedabad', 4, 'Success'),
+(5, 11, 6400.00, 'NetBanking', '2026-11-26 15:55:00', 'Hyderabad', 6, 'Success'),
+(7, 12, 2300.00, 'Card', '2026-11-26 17:25:00', 'Delhi', 7, 'Success'),
+(8, 13, 4200.00, 'UPI', '2026-11-27 09:05:00', 'Chennai', 8, 'Success'),
+(9, 14, 5100.00, 'Transfer', '2026-11-27 11:35:00', 'Bengaluru', 9, 'Success'),
+(11, 15, 2900.00, 'UPI', '2026-11-27 14:25:00', 'Kochi', 10, 'Success'),
+(13, 1, 7400.00, 'NetBanking', '2026-11-27 16:05:00', 'Jaipur', 11, 'Success'),
+(14, 2, 1700.00, 'UPI', '2026-11-27 18:15:00', 'Lucknow', 12, 'Success'),
+(1, 3, 80000.00, 'UPI', '2026-11-28 02:00:00', 'Delhi', 13, 'Success'),
+(3, 8, 60000.00, 'NetBanking', '2026-11-28 02:30:00', 'Pune', 14, 'Success'),
+(4, 5, 1100.00, 'UPI', '2026-11-28 10:00:00', 'Ahmedabad', 4, 'Success'),
+(4, 5, 1150.00, 'UPI', '2026-11-28 10:02:00', 'Ahmedabad', 4, 'Success'),
+(4, 5, 1200.00, 'UPI', '2026-11-28 10:04:00', 'Ahmedabad', 4, 'Success'),
+(4, 5, 1250.00, 'UPI', '2026-11-28 10:06:00', 'Ahmedabad', 4, 'Success'),
+(4, 5, 1300.00, 'UPI', '2026-11-28 10:08:00', 'Ahmedabad', 4, 'Success'),
+(5, 6, 275000.00, 'NetBanking', '2026-11-28 12:15:00', 'Hyderabad', 6, 'Success'),
+(7, 8, 900.00, 'UPI', '2026-11-28 13:00:00', 'Delhi', 7, 'Failed'),
+(7, 8, 950.00, 'UPI', '2026-11-28 13:15:00', 'Delhi', 7, 'Failed'),
+(7, 8, 1000.00, 'UPI', '2026-11-28 13:30:00', 'Delhi', 7, 'Failed'),
+(8, 11, 115000.00, 'Transfer', '2026-11-28 14:10:00', 'Mumbai', 8, 'Success'),
+(9, 10, 3300.00, 'UPI', '2026-11-28 15:20:00', 'Bengaluru', 9, 'Success'),
+(10, 11, 4400.00, 'NetBanking', '2026-11-28 16:10:00', 'Bengaluru', 9, 'Success'),
+(11, 12, 1900.00, 'UPI', '2026-11-28 17:00:00', 'Kochi', 10, 'Success'),
+(13, 14, 5200.00, 'Transfer', '2026-11-28 18:00:00', 'Jaipur', 11, 'Success'),
+(14, 15, 2300.00, 'Card', '2026-11-28 19:00:00', 'Lucknow', 12, 'Success'),
+(15, 1, 8100.00, 'NetBanking', '2026-11-28 20:00:00', 'Lucknow', 12, 'Success'),
+(2, 3, 12500.00, 'Transfer', '2026-11-28 21:00:00', 'Mumbai', 2, 'Success'),
+(6, 7, 3500.00, 'UPI', '2026-11-28 22:00:00', 'Hyderabad', 6, 'Success');
+
+-- Verify that the requested sample-data counts were inserted.
+SELECT
+    (SELECT COUNT(*) FROM customers) AS customers_count,
+    (SELECT COUNT(*) FROM accounts) AS accounts_count,
+    (SELECT COUNT(*) FROM devices) AS devices_count,
+    (SELECT COUNT(*) FROM beneficiaries) AS beneficiaries_count,
+    (SELECT COUNT(*) FROM `transactions`) AS transactions_count;

@@ -1,0 +1,1 @@
+document.querySelectorAll('.reveal').forEach(button=>button.addEventListener('click',()=>{button.parentElement.firstChild.textContent=button.dataset.value+' ';button.remove()}));setTimeout(()=>document.querySelectorAll('.toast').forEach(x=>x.remove()),5000);
