@@ -75,15 +75,15 @@ BEGIN
 
     -- Scenarios 5-9: five rapid Rohan payments within ten minutes; the fifth triggers Rapid Transactions.
     CALL transfer_money(v_rohan, v_rahul_current, 'FW100002', 'Rahul Sharma', 'FINW0000001', NULL,
-        2000.00, 'UPI', v_rohan_device, NOW(), 'Mumbai', 'ANALYST DEMO: rapid payment 1', @demo_id, @demo_ref, @demo_message);
+        100.00, 'UPI', v_rohan_device, NOW(), 'Mumbai', 'ANALYST DEMO: rapid payment 1', @demo_id, @demo_ref, @demo_message);
     CALL transfer_money(v_rohan, v_priya, 'FW100003', 'Priya Deshmukh', 'FINW0000001', NULL,
-        2000.00, 'UPI', v_rohan_device, NOW(), 'Mumbai', 'ANALYST DEMO: rapid payment 2', @demo_id, @demo_ref, @demo_message);
+        100.00, 'UPI', v_rohan_device, NOW(), 'Mumbai', 'ANALYST DEMO: rapid payment 2', @demo_id, @demo_ref, @demo_message);
     CALL transfer_money(v_rohan, v_amit, 'FW100004', 'Amit Patel', 'FINW0000001', NULL,
-        2000.00, 'UPI', v_rohan_device, NOW(), 'Mumbai', 'ANALYST DEMO: rapid payment 3', @demo_id, @demo_ref, @demo_message);
+        100.00, 'UPI', v_rohan_device, NOW(), 'Mumbai', 'ANALYST DEMO: rapid payment 3', @demo_id, @demo_ref, @demo_message);
     CALL transfer_money(v_rohan, v_sneha, 'FW100005', 'Sneha Reddy', 'FINW0000001', NULL,
-        2000.00, 'UPI', v_rohan_device, NOW(), 'Mumbai', 'ANALYST DEMO: rapid payment 4', @demo_id, @demo_ref, @demo_message);
+        100.00, 'UPI', v_rohan_device, NOW(), 'Mumbai', 'ANALYST DEMO: rapid payment 4', @demo_id, @demo_ref, @demo_message);
     CALL transfer_money(v_rohan, v_vikram, 'FW100007', 'Vikram Singh', 'FINW0000001', NULL,
-        2000.00, 'UPI', v_rohan_device, NOW(), 'Mumbai', 'ANALYST DEMO: rapid payment 5', @demo_id, @demo_ref, @demo_message);
+        100.00, 'UPI', v_rohan_device, NOW(), 'Mumbai', 'ANALYST DEMO: rapid payment 5', @demo_id, @demo_ref, @demo_message);
 END$$
 DELIMITER ;
 
