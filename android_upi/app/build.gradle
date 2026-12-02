@@ -11,7 +11,8 @@ android {
         versionCode 1
         versionName '1.0'
         // Laptop Wi-Fi address used by the physical-phone demonstration.
-        buildConfigField 'String', 'API_BASE_URL', '"http://192.168.1.4:5000"'
+        // Cloudflare Tunnel lets the APK reach the Flask API from any Wi-Fi network.
+        buildConfigField 'String', 'API_BASE_URL', '"https://garden-municipality-midnight-track.trycloudflare.com"'
     }
     buildFeatures { buildConfig true }
     compileOptions {
