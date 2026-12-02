@@ -4,7 +4,9 @@
 $project_root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $tool_folder = Join-Path $env:LOCALAPPDATA 'DBBankTools'
 $cloudflared = Join-Path $tool_folder 'cloudflared.exe'
-$log_file = Join-Path $tool_folder 'cloudflared.log'
+# Each run gets its own log, so a previous tunnel cannot lock this file.
+$run_time = Get-Date -Format 'yyyyMMdd_HHmmss'
+$log_file = Join-Path $tool_folder "cloudflared_$run_time.log"
 
 New-Item -ItemType Directory -Force -Path $tool_folder | Out-Null
 
@@ -38,6 +40,5 @@ if (-not (Get-NetTCPConnection -LocalPort 5000 -State Listen -ErrorAction Silent
 
 # A Quick Tunnel does not need a Cloudflare account, but its public URL changes
 # whenever this script is stopped and started again.
-Remove-Item -LiteralPath $log_file -Force -ErrorAction SilentlyContinue
 Write-Host 'Creating a public HTTPS address. Keep this window open.'
 & $cloudflared tunnel --url http://127.0.0.1:5000 2>&1 | Tee-Object -FilePath $log_file
