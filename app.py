@@ -253,6 +253,22 @@ def analyst_logout():
 def analyst():
     if request.method == "POST":
         action = request.form.get("action")
+
+        # Generate varied SQL-only suspicious transactions for the presentation.
+        if action == "load_demo":
+            connection = get_connection(); cursor = connection.cursor()
+            try:
+                cursor.execute("CALL load_analyst_demo_alerts()")
+                while cursor.nextset(): pass
+                connection.commit()
+                flash("Nine suspicious demo transactions were added to the fraud queue.", "success")
+            except mysql.connector.Error as error:
+                connection.rollback()
+                flash("Demo transactions could not be added: " + error.msg, "error")
+            finally:
+                cursor.close(); connection.close()
+            return redirect(url_for("analyst"))
+
         transaction_id = request.form.get("transaction_id")
         notes = request.form.get("notes", "")[:250]
         if not transaction_id:
