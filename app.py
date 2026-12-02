@@ -311,11 +311,31 @@ def analyst():
         (SELECT COUNT(*) FROM fraud_alerts WHERE severity='High' AND alert_status IN ('New','Under Review')) AS high_risk,
         (SELECT COUNT(*) FROM transactions WHERE status='Pending') AS held_transactions,
         (SELECT COUNT(*) FROM fraud_alerts WHERE alert_status IN ('New','Under Review')) AS open_alerts""")
+
+    # Show risk results for all recent website, Android UPI, and presentation transactions.
+    recent_transactions = fetch_all("""SELECT t.transaction_id, t.reference_no, t.transaction_time,
+        t.amount, t.transaction_type, t.status, sender.account_number AS sender_account,
+        c.customer_name, COALESCE(l.risk_score, 0) AS risk_score,
+        COALESCE(l.severity, 'Not analysed') AS severity,
+        CASE WHEN t.remarks LIKE 'ANALYST DEMO:%' THEN 'Demo scenario' ELSE 'Customer transaction' END AS source,
+        COALESCE(MAX(a.detection_reason), GROUP_CONCAT(DISTINCT r.rule_name ORDER BY r.rule_name SEPARATOR '; '),
+            'No active fraud rule matched') AS detection_reason
+        FROM transactions AS t
+        INNER JOIN accounts AS sender ON sender.account_id = t.sender_account_id
+        INNER JOIN customers AS c ON c.customer_id = sender.customer_id
+        LEFT JOIN transaction_analysis_logs AS l ON l.transaction_id = t.transaction_id
+        LEFT JOIN fraud_alerts AS a ON a.transaction_id = t.transaction_id
+        LEFT JOIN transaction_rule_hits AS h ON h.transaction_id = t.transaction_id
+        LEFT JOIN detection_rules AS r ON r.rule_id = h.rule_id
+        GROUP BY t.transaction_id, t.reference_no, t.transaction_time, t.amount, t.transaction_type,
+            t.status, sender.account_number, c.customer_name, l.risk_score, l.severity, t.remarks
+        ORDER BY t.transaction_time DESC, t.transaction_id DESC LIMIT 20""")
     return render_template("analyst.html", analyst_name=session["analyst_name"], alerts=alerts, counts=counts,
         rules=fetch_all("SELECT * FROM v_rule_effectiveness ORDER BY times_fired DESC, rule_name LIMIT 5"),
         customers=fetch_all("SELECT * FROM v_high_risk_customers ORDER BY total_fraud_score DESC, customer_name LIMIT 10"),
         daily=fetch_all("SELECT * FROM v_daily_alert_summary ORDER BY alert_date DESC LIMIT 7"),
-        actions=fetch_all("SELECT * FROM v_recent_analyst_actions ORDER BY action_time DESC LIMIT 8"))
+        actions=fetch_all("SELECT * FROM v_recent_analyst_actions ORDER BY action_time DESC LIMIT 8"),
+        recent_transactions=recent_transactions)
 
 @app.route("/demo")
 @login_required
